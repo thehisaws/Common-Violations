@@ -576,6 +576,168 @@ async def startup_event():
                 "full_classification": "Class A Infraction"
             },
             
+            # Enhanced License Suspension and OWI Offenses from Screenshots
+            {
+                "ic_code": "9-24-19-1",
+                "title": "Operating While License Suspended or Revoked",
+                "description": "Operating a motor vehicle on a highway while driving privileges, driver's license, or permit is suspended or revoked",
+                "classification_type": "infraction",
+                "classification_level": "A",
+                "full_classification": "Class A Infraction"
+            },
+            {
+                "ic_code": "9-24-19-3(a)",
+                "title": "Operating While Suspended - Repeat Offender",
+                "description": "Operating while license is suspended or revoked, knowing the suspension/revocation resulted from a prior offense",
+                "classification_type": "misdemeanor",
+                "classification_level": "A",
+                "full_classification": "Class A Misdemeanor"
+            },
+            {
+                "ic_code": "9-24-19-3(b)(1)",
+                "title": "Operating While Suspended - Causing Bodily Injury",
+                "description": "Operating while suspended/revoked resulting in bodily injury to another person",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            {
+                "ic_code": "9-24-19-3(b)(2)",
+                "title": "Operating While Suspended - Causing Death",
+                "description": "Operating while suspended/revoked resulting in death or catastrophic injury of another person",
+                "classification_type": "felony",
+                "classification_level": "5",
+                "full_classification": "Level 5 Felony"
+            },
+            {
+                "ic_code": "9-30-4-8",
+                "title": "Driving Following Suspension or Violation of Restricted License",
+                "description": "Operating a motor vehicle after license suspension or in violation of restricted license terms",
+                "classification_type": "misdemeanor",
+                "classification_level": "C",
+                "full_classification": "Class C Misdemeanor"
+            },
+            {
+                "ic_code": "9-30-5-1(a)",
+                "title": "OWI - BAC 0.08 to 0.15",
+                "description": "Operating a vehicle with blood alcohol content of at least 0.08% but less than 0.15%",
+                "classification_type": "misdemeanor",
+                "classification_level": "C",
+                "full_classification": "Class C Misdemeanor"
+            },
+            {
+                "ic_code": "9-30-5-1(b)",
+                "title": "OWI - BAC 0.15 or Higher",
+                "description": "Operating a vehicle with blood alcohol content of at least 0.15%",
+                "classification_type": "misdemeanor",
+                "classification_level": "A",
+                "full_classification": "Class A Misdemeanor"
+            },
+            {
+                "ic_code": "9-30-5-1(c)",
+                "title": "OWI - Controlled Substances",
+                "description": "Operating a vehicle with Schedule I or II controlled substance or its metabolite in blood",
+                "classification_type": "misdemeanor",
+                "classification_level": "C",
+                "full_classification": "Class C Misdemeanor"
+            },
+            {
+                "ic_code": "9-30-5-2(a)",
+                "title": "OWI - Endangering Others",
+                "description": "Operating a vehicle while intoxicated",
+                "classification_type": "misdemeanor",
+                "classification_level": "C",
+                "full_classification": "Class C Misdemeanor"
+            },
+            {
+                "ic_code": "9-30-5-2(b)",
+                "title": "OWI - Endangering Others in Dangerous Manner",
+                "description": "Operating a vehicle while intoxicated in a manner that endangers a person",
+                "classification_type": "misdemeanor",
+                "classification_level": "A",
+                "full_classification": "Class A Misdemeanor"
+            },
+            {
+                "ic_code": "9-30-5-3(a)",
+                "title": "OWI - Aggravating Circumstances",
+                "description": "OWI with prior conviction within 7 years or with passenger under 18 while over 21",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            {
+                "ic_code": "9-30-5-3(b)",
+                "title": "OWI - Prior Death or Serious Injury Conviction",
+                "description": "OWI with prior conviction for causing death, catastrophic injury, or serious bodily injury",
+                "classification_type": "felony",
+                "classification_level": "5",
+                "full_classification": "Level 5 Felony"
+            },
+            {
+                "ic_code": "9-30-5-4(a)",
+                "title": "OWI - Causing Serious Bodily Injury",
+                "description": "Causing serious bodily injury while operating intoxicated (enhanced to Level 4 if prior OWI within 5 years)",
+                "classification_type": "felony",
+                "classification_level": "5",
+                "full_classification": "Level 5 Felony"
+            },
+            {
+                "ic_code": "9-30-5-6",
+                "title": "OWI - Violating Probationary License",
+                "description": "Operating a vehicle in violation of probationary license terms",
+                "classification_type": "infraction",
+                "classification_level": "C",
+                "full_classification": "Class C Infraction"
+            },
+            {
+                "ic_code": "9-30-5-7",
+                "title": "Ignition Interlock Device - Assisting Violation",
+                "description": "Knowingly assisting another to violate court order regarding ignition interlock device use",
+                "classification_type": "misdemeanor",
+                "classification_level": "A",
+                "full_classification": "Class A Misdemeanor"
+            },
+            {
+                "ic_code": "9-30-5-7(c)",
+                "title": "Ignition Interlock Device - Improper Vehicle Rental",
+                "description": "Renting, leasing, or loaning vehicle without functioning ignition interlock device to restricted person",
+                "classification_type": "infraction",
+                "classification_level": "A",
+                "full_classification": "Class A Infraction"
+            },
+            {
+                "ic_code": "9-30-5-8",
+                "title": "Ignition Interlock Device - Tampering",
+                "description": "Knowingly or intentionally tampering with ignition interlock device to circumvent or disable it",
+                "classification_type": "misdemeanor",
+                "classification_level": "B",
+                "full_classification": "Class B Misdemeanor"
+            },
+            {
+                "ic_code": "9-30-5-8(b)",
+                "title": "Ignition Interlock Device - Soliciting Tampering",
+                "description": "Soliciting another person to tamper with ignition interlock device or use it to provide vehicle to restricted person",
+                "classification_type": "infraction",
+                "classification_level": "C",
+                "full_classification": "Class C Infraction"
+            },
+            {
+                "ic_code": "9-30-5-8.5",
+                "title": "OWI - Underage (0.02-0.08 BAC)",
+                "description": "Operating a vehicle underage with BAC between 0.02 and 0.08",
+                "classification_type": "infraction",
+                "classification_level": "C",
+                "full_classification": "Class C Infraction"
+            },
+            {
+                "ic_code": "9-30-6-7",
+                "title": "OWI - Refusal to Submit to Chemical Tests",
+                "description": "Refusal to submit to chemical test results in suspension of driving privileges",
+                "classification_type": "administrative",
+                "classification_level": "N/A",
+                "full_classification": "Administrative Penalty"
+            },
+            
             # Major Criminal Offenses from Previous Excel Files
             {
                 "ic_code": "35-42-1-1",
