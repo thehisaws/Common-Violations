@@ -63,8 +63,9 @@ class FavoriteCreate(BaseModel):
 # Initialize sample data
 @app.on_event("startup")
 async def startup_event():
-    # Check if data already exists
-    existing_count = await db.ic_codes.count_documents({})
+    # Clear existing data and repopulate with comprehensive dataset
+    await db.ic_codes.delete_many({})
+    existing_count = 0
     if existing_count == 0:
         # Insert sample IC codes
         sample_codes = [
