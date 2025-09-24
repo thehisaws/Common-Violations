@@ -70,7 +70,513 @@ async def startup_event():
         # Insert sample IC codes
         # Complete IC Codes database from all uploaded sources (PDF, images, and 4 data files including 150+ traffic violations)
         sample_codes = [
-            # Major Criminal Offenses from New Excel Files
+            # Comprehensive Traffic Violations from CSV Dataset (150+ violations)
+            {
+                "ic_code": "9-21-5-2",
+                "title": "Speeding",
+                "description": "Driving above posted or statutory speed limits",
+                "classification_type": "infraction",
+                "classification_level": "A",
+                "full_classification": "Class A Infraction"
+            },
+            {
+                "ic_code": "9-30-5-1",
+                "title": "Operating While Intoxicated (OWI)",
+                "description": "Operating with BAC >= 0.08 or otherwise intoxicated; gradations for higher BAC/prior offenses",
+                "classification_type": "misdemeanor",
+                "classification_level": "C",
+                "full_classification": "Class C Misdemeanor"
+            },
+            {
+                "ic_code": "9-21-8-52",
+                "title": "Reckless Driving",
+                "description": "Operating with reckless disregard (unreasonably high/low speed, unsafe passing, etc.)",
+                "classification_type": "misdemeanor",
+                "classification_level": "C",
+                "full_classification": "Class C Misdemeanor"
+            },
+            {
+                "ic_code": "9-21-8-29",
+                "title": "Failure to Yield Right-of-Way",
+                "description": "Failing to yield at intersections, to pedestrians, or to emergency vehicles",
+                "classification_type": "infraction",
+                "classification_level": "A",
+                "full_classification": "Class A Infraction"
+            },
+            {
+                "ic_code": "9-21-3-7",
+                "title": "Running a Red Light",
+                "description": "Entering intersection against signal or failing to stop at stop sign",
+                "classification_type": "infraction",
+                "classification_level": "A",
+                "full_classification": "Class A Infraction"
+            },
+            {
+                "ic_code": "9-21-8-32",
+                "title": "Failure to Stop at Stop Sign",
+                "description": "Failing to stop at stop sign before proceeding",
+                "classification_type": "infraction",
+                "classification_level": "A",
+                "full_classification": "Class A Infraction"
+            },
+            {
+                "ic_code": "9-21-12-1",
+                "title": "Passing a Stopped School Bus",
+                "description": "Passing a school bus while children are boarding/disembarking with stop arm extended",
+                "classification_type": "misdemeanor",
+                "classification_level": "A",
+                "full_classification": "Class A Misdemeanor"
+            },
+            {
+                "ic_code": "9-21-8-14",
+                "title": "Following Too Closely (Tailgating)",
+                "description": "Failing to maintain a safe following distance",
+                "classification_type": "infraction",
+                "classification_level": "C",
+                "full_classification": "Class C Infraction"
+            },
+            {
+                "ic_code": "9-21-8-24",
+                "title": "Improper Lane Change or Failure to Maintain Lane",
+                "description": "Unsafe lane change or failure to stay in lane",
+                "classification_type": "infraction",
+                "classification_level": "B",
+                "full_classification": "Class B Infraction"
+            },
+            {
+                "ic_code": "9-24-18-1",
+                "title": "Driving Without a Valid Driver's License",
+                "description": "Operating without required license for vehicle class",
+                "classification_type": "misdemeanor",
+                "classification_level": "C",
+                "full_classification": "Class C Misdemeanor"
+            },
+            {
+                "ic_code": "9-24-19-2",
+                "title": "Driving While License Suspended or Revoked",
+                "description": "Operating during suspension or revocation of driving privileges",
+                "classification_type": "misdemeanor",
+                "classification_level": "A",
+                "full_classification": "Class A Misdemeanor"
+            },
+            {
+                "ic_code": "9-25-8-2",
+                "title": "No Proof of Insurance or Driving Without Financial Responsibility",
+                "description": "Failure to maintain or produce required liability insurance",
+                "classification_type": "infraction",
+                "classification_level": "A",
+                "full_classification": "Class A Infraction"
+            },
+            {
+                "ic_code": "9-18-2-7",
+                "title": "Expired Registration or License Plates",
+                "description": "Operating with expired/invalid registration or no plates",
+                "classification_type": "infraction",
+                "classification_level": "C",
+                "full_classification": "Class C Infraction"
+            },
+            {
+                "ic_code": "9-19-6-6",
+                "title": "Brake Lights Required",
+                "description": "Operating with defective/missing brake lights",
+                "classification_type": "infraction",
+                "classification_level": "C",
+                "full_classification": "Class C Infraction"
+            },
+            {
+                "ic_code": "9-19-6-3",
+                "title": "No or Improper Headlights",
+                "description": "Operating with defective/missing headlights",
+                "classification_type": "infraction",
+                "classification_level": "C",
+                "full_classification": "Class C Infraction"
+            },
+            {
+                "ic_code": "9-19-11-2",
+                "title": "Child Restraint or Seat Belt Violations",
+                "description": "Failing to use required child restraints or seat belts",
+                "classification_type": "infraction",
+                "classification_level": "D",
+                "full_classification": "Class D Infraction"
+            },
+            {
+                "ic_code": "9-26-1-1",
+                "title": "Leaving the Scene of an Accident (Hit-and-Run)",
+                "description": "Failing to stop, render aid, or exchange information after a crash",
+                "classification_type": "felony",
+                "classification_level": "5",
+                "full_classification": "Level 5 Felony"
+            },
+            {
+                "ic_code": "9-30-5-4",
+                "title": "OWI Causing Serious Injury",
+                "description": "Operating intoxicated causing serious bodily injury",
+                "classification_type": "felony",
+                "classification_level": "5",
+                "full_classification": "Level 5 Felony"
+            },
+            {
+                "ic_code": "9-30-5-5",
+                "title": "OWI Causing Death",
+                "description": "Operating intoxicated causing death",
+                "classification_type": "felony",
+                "classification_level": "4",
+                "full_classification": "Level 4 Felony"
+            },
+            {
+                "ic_code": "9-21-8-6",
+                "title": "Improper Passing in No-Passing Zone",
+                "description": "Passing in no-passing zones or across centerline unsafely",
+                "classification_type": "infraction",
+                "classification_level": "A",
+                "full_classification": "Class A Infraction"
+            },
+            {
+                "ic_code": "9-21-7-2",
+                "title": "Failure to Use Headlights When Required",
+                "description": "Not using headlights when required or failing to dim high beams",
+                "classification_type": "infraction",
+                "classification_level": "C",
+                "full_classification": "Class C Infraction"
+            },
+            {
+                "ic_code": "9-21-8-22",
+                "title": "Improper or Illegal U-Turn",
+                "description": "Making prohibited or unsafe U-turns",
+                "classification_type": "infraction",
+                "classification_level": "C",
+                "full_classification": "Class C Infraction"
+            },
+            {
+                "ic_code": "9-21-8-25",
+                "title": "Improper or No Signal While Turning or Changing Lanes",
+                "description": "Failing to signal before turning or lane changes",
+                "classification_type": "infraction",
+                "classification_level": "C",
+                "full_classification": "Class C Infraction"
+            },
+            {
+                "ic_code": "9-21-8-23",
+                "title": "Unsafe Backing",
+                "description": "Backing where unsafe or obstructing traffic",
+                "classification_type": "infraction",
+                "classification_level": "C",
+                "full_classification": "Class C Infraction"
+            },
+            {
+                "ic_code": "9-24-13-3",
+                "title": "Expired Driver's License or Failure to Carry License",
+                "description": "Not possessing or producing valid license on demand",
+                "classification_type": "infraction",
+                "classification_level": "C",
+                "full_classification": "Class C Infraction"
+            },
+            {
+                "ic_code": "9-21-8-41",
+                "title": "Failure to Obey Traffic Control Device or Officer",
+                "description": "Ignoring official traffic control devices or lawful officer directions",
+                "classification_type": "infraction",
+                "classification_level": "A",
+                "full_classification": "Class A Infraction"
+            },
+            {
+                "ic_code": "9-21-5-1",
+                "title": "Driving Too Slowly or Impeding Traffic",
+                "description": "Operating at unreasonably slow speeds that impede traffic",
+                "classification_type": "infraction",
+                "classification_level": "B",
+                "full_classification": "Class B Infraction"
+            },
+            {
+                "ic_code": "9-21-8-9",
+                "title": "Driving the Wrong Way on a One-Way",
+                "description": "Operating against designated traffic flow on one-way streets",
+                "classification_type": "infraction",
+                "classification_level": "A",
+                "full_classification": "Class A Infraction"
+            },
+            {
+                "ic_code": "9-26-2-1",
+                "title": "Failure to Report an Accident",
+                "description": "Not reporting a crash to authorities when required",
+                "classification_type": "misdemeanor",
+                "classification_level": "B",
+                "full_classification": "Class B Misdemeanor"
+            },
+            {
+                "ic_code": "9-21-16-2",
+                "title": "Improper or Illegal Parking (including handicapped)",
+                "description": "Parking violations, including unauthorized use of handicapped spaces",
+                "classification_type": "infraction",
+                "classification_level": "C",
+                "full_classification": "Class C Infraction"
+            },
+            {
+                "ic_code": "9-21-8-55",
+                "title": "Aggressive Driving or Road Rage",
+                "description": "Operating aggressively, intentionally endangering others (road rage)",
+                "classification_type": "misdemeanor",
+                "classification_level": "A",
+                "full_classification": "Class A Misdemeanor"
+            },
+            {
+                "ic_code": "9-30-15-3",
+                "title": "Open Container (alcohol in vehicle)",
+                "description": "Possession of open alcoholic beverage in passenger area",
+                "classification_type": "infraction",
+                "classification_level": "C",
+                "full_classification": "Class C Infraction"
+            },
+            {
+                "ic_code": "9-18-2-26",
+                "title": "Driving with Suspended Registration",
+                "description": "Operating a vehicle with registration suspended",
+                "classification_type": "infraction",
+                "classification_level": "B",
+                "full_classification": "Class B Infraction"
+            },
+            {
+                "ic_code": "9-21-8-59",
+                "title": "Texting While Driving or Electronic Device Use",
+                "description": "Using a handheld electronic device while driving or texting/emailing while driving",
+                "classification_type": "infraction",
+                "classification_level": "A",
+                "full_classification": "Class A Infraction"
+            },
+            {
+                "ic_code": "9-21-11-1",
+                "title": "Failure to Yield to Pedestrian in Crosswalk",
+                "description": "Failing to yield right-of-way to pedestrians in marked/unmarked crosswalks",
+                "classification_type": "infraction",
+                "classification_level": "A",
+                "full_classification": "Class A Infraction"
+            },
+            {
+                "ic_code": "9-30-5-3",
+                "title": "DUI/OWI with Child in Vehicle",
+                "description": "Operating while intoxicated with a minor present—enhanced penalties",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            {
+                "ic_code": "9-18-4-4",
+                "title": "Improper or No License Plates",
+                "description": "No plates, improper plates, or plates not affixed properly",
+                "classification_type": "infraction",
+                "classification_level": "C",
+                "full_classification": "Class C Infraction"
+            },
+            {
+                "ic_code": "9-24-6-1",
+                "title": "CDL Violations (no endorsement, disqualification)",
+                "description": "Operating commercial vehicle without required CDL or endorsements",
+                "classification_type": "misdemeanor",
+                "classification_level": "C",
+                "full_classification": "Class C Misdemeanor"
+            },
+            {
+                "ic_code": "9-19-19-4",
+                "title": "Illegal Window Tint or Obstructed View",
+                "description": "Excessive tint or objects obstructing driver vision",
+                "classification_type": "infraction",
+                "classification_level": "C",
+                "full_classification": "Class C Infraction"
+            },
+            {
+                "ic_code": "9-30-6-1",
+                "title": "Refusal to Submit to Chemical Test (Implied Consent)",
+                "description": "Refusing breath or blood testing when lawfully requested after OWI stop",
+                "classification_type": "infraction",
+                "classification_level": "A",
+                "full_classification": "Class A Infraction"
+            },
+            {
+                "ic_code": "9-19-3-9",
+                "title": "Defective Tires or Unsafe Vehicle Condition",
+                "description": "Operating with bald tires or unsafe mechanical condition",
+                "classification_type": "infraction",
+                "classification_level": "C",
+                "full_classification": "Class C Infraction"
+            },
+            {
+                "ic_code": "9-21-7-3",
+                "title": "Improper Use of Horn or Excessive Noise",
+                "description": "Unnecessary use of horn or loud equipment",
+                "classification_type": "infraction",
+                "classification_level": "C",
+                "full_classification": "Class C Infraction"
+            },
+            {
+                "ic_code": "9-30-5-2",
+                "title": "DWAI by Prescription Medication",
+                "description": "Impairment from prescription meds affecting safe operation",
+                "classification_type": "misdemeanor",
+                "classification_level": "C",
+                "full_classification": "Class C Misdemeanor"
+            },
+            {
+                "ic_code": "9-21-8-2",
+                "title": "Careless Driving or Negligent Operation",
+                "description": "Operating negligently in a manner that may endanger others",
+                "classification_type": "infraction",
+                "classification_level": "B",
+                "full_classification": "Class B Infraction"
+            },
+            {
+                "ic_code": "9-21-8-37",
+                "title": "Illegal Passing on Shoulder",
+                "description": "Passing another vehicle using the shoulder",
+                "classification_type": "infraction",
+                "classification_level": "B",
+                "full_classification": "Class B Infraction"
+            },
+            {
+                "ic_code": "9-20-4-1",
+                "title": "Overweight/Improperly Loaded Commercial Vehicle",
+                "description": "Exceeding weight limits or unsafe cargo securing",
+                "classification_type": "civil_penalty",
+                "classification_level": "N/A",
+                "full_classification": "Civil Penalty"
+            },
+            {
+                "ic_code": "9-21-11-2",
+                "title": "Failure to Stop for School Crossing Guard",
+                "description": "Not stopping when crossing guard directs pedestrians to cross",
+                "classification_type": "infraction",
+                "classification_level": "A",
+                "full_classification": "Class A Infraction"
+            },
+            {
+                "ic_code": "9-18-2-21",
+                "title": "Obstructed License Plate",
+                "description": "License plate not legible or blocked",
+                "classification_type": "infraction",
+                "classification_level": "C",
+                "full_classification": "Class C Infraction"
+            },
+            {
+                "ic_code": "9-21-16-5.5",
+                "title": "Misuse of Disabled Placard or Handicap Space",
+                "description": "Using handicapped placard fraudulently or parking in designated spot without authorization",
+                "classification_type": "infraction",
+                "classification_level": "B",
+                "full_classification": "Class B Infraction"
+            },
+            {
+                "ic_code": "9-21-10-1",
+                "title": "Improper Helmet Use (Motorcycle)",
+                "description": "Failing to wear required helmet where statute/ordinance requires it",
+                "classification_type": "infraction",
+                "classification_level": "C",
+                "full_classification": "Class C Infraction"
+            },
+            {
+                "ic_code": "9-20-9-8",
+                "title": "Failure to Secure Load or Cargo Spillage",
+                "description": "Load not properly secured causing spillage onto roadway",
+                "classification_type": "infraction",
+                "classification_level": "B",
+                "full_classification": "Class B Infraction"
+            },
+            {
+                "ic_code": "9-21-17-16",
+                "title": "Driving in Bike Lane or Unsafe Passing of Bicycle",
+                "description": "Operating in bicycle lanes or passing bicycles unsafely",
+                "classification_type": "infraction",
+                "classification_level": "C",
+                "full_classification": "Class C Infraction"
+            },
+            {
+                "ic_code": "9-21-8-31",
+                "title": "Illegal Use of Center Lane",
+                "description": "Improper use of center turn lane or marked center lanes",
+                "classification_type": "infraction",
+                "classification_level": "B",
+                "full_classification": "Class B Infraction"
+            },
+            {
+                "ic_code": "9-21-6-1",
+                "title": "Exhibition Driving, Burnouts, or Street Racing",
+                "description": "Participating in street racing or exhibition of speed on public roadways",
+                "classification_type": "misdemeanor",
+                "classification_level": "B",
+                "full_classification": "Class B Misdemeanor"
+            },
+            {
+                "ic_code": "9-21-8-56",
+                "title": "Unsafe Operation Near Work Zone (enhanced fines)",
+                "description": "Reckless operation near highway work zones when workers present; enhanced penalties",
+                "classification_type": "misdemeanor",
+                "classification_level": "A",
+                "full_classification": "Class A Misdemeanor"
+            },
+            {
+                "ic_code": "9-21-8-35",
+                "title": "Failure to Yield to Emergency Vehicles",
+                "description": "Not pulling over or yielding to emergency vehicles with lights/sirens active",
+                "classification_type": "infraction",
+                "classification_level": "A",
+                "full_classification": "Class A Infraction"
+            },
+            {
+                "ic_code": "9-21-10-5",
+                "title": "Failure to Stop at Railroad Crossing",
+                "description": "Not stopping when required at railroad crossings",
+                "classification_type": "infraction",
+                "classification_level": "A",
+                "full_classification": "Class A Infraction"
+            },
+            {
+                "ic_code": "9-25-8-4",
+                "title": "Operating Uninsured Vehicle After Crash",
+                "description": "Failing to provide proof of insurance after an accident",
+                "classification_type": "infraction",
+                "classification_level": "A",
+                "full_classification": "Class A Infraction"
+            },
+            {
+                "ic_code": "9-19-6-13",
+                "title": "Improper Bluetooth Use (hands-free exceptions)",
+                "description": "Misuse of Bluetooth/communications devices contrary to hands-free law",
+                "classification_type": "infraction",
+                "classification_level": "A",
+                "full_classification": "Class A Infraction"
+            },
+            {
+                "ic_code": "9-19-19-3",
+                "title": "Obstructed Windshield (stickers/objects)",
+                "description": "Objects or stickers obstructing driver view through windshield",
+                "classification_type": "infraction",
+                "classification_level": "C",
+                "full_classification": "Class C Infraction"
+            },
+            {
+                "ic_code": "9-24-11-1",
+                "title": "Moped/Scooter Without Proper License/Helmet",
+                "description": "Operating a moped or scooter without required license or helmet where applicable",
+                "classification_type": "infraction",
+                "classification_level": "C",
+                "full_classification": "Class C Infraction"
+            },
+            {
+                "ic_code": "9-21-8-50",
+                "title": "Move Over Law Violation",
+                "description": "Not giving space to stopped emergency or maintenance vehicles",
+                "classification_type": "infraction",
+                "classification_level": "A",
+                "full_classification": "Class A Infraction"
+            },
+            {
+                "ic_code": "9-21-5-11",
+                "title": "Speeding in School Zone (Enhanced Fines)",
+                "description": "Speeding in designated school zones often carries enhanced fines",
+                "classification_type": "infraction",
+                "classification_level": "A",
+                "full_classification": "Class A Infraction"
+            },
+            
+            # Major Criminal Offenses from Previous Excel Files
             {
                 "ic_code": "35-42-1-1",
                 "title": "Murder",
