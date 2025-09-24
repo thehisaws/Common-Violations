@@ -68,9 +68,675 @@ async def startup_event():
     existing_count = 0
     if existing_count == 0:
         # Insert sample IC codes
-        # Comprehensive IC Codes from all uploaded sources (PDF, images, and Excel file)
+        # Complete IC Codes database from all uploaded sources (PDF, images, and 3 Excel files)
         sample_codes = [
-            # New IC Codes from Excel File
+            # Major Criminal Offenses from New Excel Files
+            {
+                "ic_code": "35-42-1-1",
+                "title": "Murder",
+                "description": "Intentional killing of another without justification or felony murder",
+                "classification_type": "felony",
+                "classification_level": "1",
+                "full_classification": "Level 1 Felony"
+            },
+            {
+                "ic_code": "35-42-1-3",
+                "title": "Voluntary Manslaughter",
+                "description": "Killing during sudden heat of passion, without premeditation",
+                "classification_type": "felony",
+                "classification_level": "3",
+                "full_classification": "Level 3 Felony"
+            },
+            {
+                "ic_code": "35-42-1-4",
+                "title": "Involuntary Manslaughter",
+                "description": "Death caused by reckless or negligent conduct (not deliberate)",
+                "classification_type": "felony",
+                "classification_level": "5",
+                "full_classification": "Level 5 Felony"
+            },
+            {
+                "ic_code": "35-42-2-2",
+                "title": "Criminally Reckless Homicide",
+                "description": "Causing death by criminal recklessness (awareness of risk)",
+                "classification_type": "felony",
+                "classification_level": "5",
+                "full_classification": "Level 5 Felony"
+            },
+            {
+                "ic_code": "35-42-2-1",
+                "title": "Battery",
+                "description": "Knowingly or intentionally harmful or offensive touching of another person",
+                "classification_type": "misdemeanor",
+                "classification_level": "A",
+                "full_classification": "Class A Misdemeanor"
+            },
+            {
+                "ic_code": "35-42-2-1.3",
+                "title": "Domestic Battery",
+                "description": "Battery committed against a household or family member",
+                "classification_type": "misdemeanor",
+                "classification_level": "A",
+                "full_classification": "Class A Misdemeanor"
+            },
+            {
+                "ic_code": "35-42-2-9",
+                "title": "Strangulation",
+                "description": "Knowingly or intentionally impeding normal breathing or blood circulation",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            {
+                "ic_code": "35-42-3-2",
+                "title": "Kidnapping",
+                "description": "Unlawfully restraining or transporting someone without consent",
+                "classification_type": "felony",
+                "classification_level": "3",
+                "full_classification": "Level 3 Felony"
+            },
+            {
+                "ic_code": "35-42-3-3",
+                "title": "Criminal Confinement",
+                "description": "Unlawfully restraining or transporting someone without consent",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            {
+                "ic_code": "35-42-5-1",
+                "title": "Robbery",
+                "description": "Taking property from another by force or threat of force",
+                "classification_type": "felony",
+                "classification_level": "5",
+                "full_classification": "Level 5 Felony"
+            },
+            
+            # Sexual Offenses
+            {
+                "ic_code": "35-42-4-8",
+                "title": "Sexual Battery",
+                "description": "Nonconsensual touching of intimate parts under force or duress",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            {
+                "ic_code": "35-42-4-9",
+                "title": "Sexual Misconduct with a Minor",
+                "description": "Sexual conduct with a minor (various age bands)",
+                "classification_type": "felony",
+                "classification_level": "5",
+                "full_classification": "Level 5 Felony"
+            },
+            {
+                "ic_code": "35-42-4-3",
+                "title": "Child Molesting",
+                "description": "Sexual acts with a child under 14 or other nonconsensual sexual contact",
+                "classification_type": "felony",
+                "classification_level": "3",
+                "full_classification": "Level 3 Felony"
+            },
+            {
+                "ic_code": "35-42-4-4",
+                "title": "Child Exploitation or Child Pornography",
+                "description": "Producing, distributing, or possessing sexual material involving a minor",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            {
+                "ic_code": "35-42-4-6",
+                "title": "Child Solicitation",
+                "description": "Soliciting a child to engage in sexual acts",
+                "classification_type": "felony",
+                "classification_level": "5",
+                "full_classification": "Level 5 Felony"
+            },
+            
+            # Human Trafficking
+            {
+                "ic_code": "35-42-3.5-1.2",
+                "title": "Promotion of Child Sexual Trafficking",
+                "description": "Facilitating or promoting sexual trafficking of minors",
+                "classification_type": "felony",
+                "classification_level": "2",
+                "full_classification": "Level 2 Felony"
+            },
+            {
+                "ic_code": "35-42-3.5-1.4",
+                "title": "Human Trafficking",
+                "description": "Knowingly trafficking persons for labor or sexual exploitation",
+                "classification_type": "felony",
+                "classification_level": "3",
+                "full_classification": "Level 3 Felony"
+            },
+            
+            # Property Crimes
+            {
+                "ic_code": "35-43-2-1",
+                "title": "Burglary",
+                "description": "Unlawfully entering a building with intent to commit a crime",
+                "classification_type": "felony",
+                "classification_level": "5",
+                "full_classification": "Level 5 Felony"
+            },
+            {
+                "ic_code": "35-43-2-1.5",
+                "title": "Residential Entry",
+                "description": "Unlawful entry into someone's dwelling",
+                "classification_type": "felony",
+                "classification_level": "5",
+                "full_classification": "Level 5 Felony"
+            },
+            {
+                "ic_code": "35-43-1-1",
+                "title": "Arson",
+                "description": "Intentionally setting fire to property or knowingly damaging property by fire",
+                "classification_type": "felony",
+                "classification_level": "4",
+                "full_classification": "Level 4 Felony"
+            },
+            {
+                "ic_code": "35-43-4-2",
+                "title": "Theft",
+                "description": "Knowingly or intentionally taking property without consent",
+                "classification_type": "varying",
+                "classification_level": "A-6",
+                "full_classification": "Class A Misdemeanor to Level 6 Felony (by value)"
+            },
+            {
+                "ic_code": "35-43-4-3",
+                "title": "Criminal Conversion",
+                "description": "Knowingly exerting unauthorized control over property",
+                "classification_type": "misdemeanor",
+                "classification_level": "A",
+                "full_classification": "Class A Misdemeanor"
+            },
+            {
+                "ic_code": "35-43-1-2",
+                "title": "Criminal Mischief or Vandalism",
+                "description": "Destroying or defacing property or recklessly damaging another's property",
+                "classification_type": "misdemeanor",
+                "classification_level": "B",
+                "full_classification": "Class B Misdemeanor"
+            },
+            {
+                "ic_code": "35-43-2-2",
+                "title": "Criminal Trespass",
+                "description": "Entering or remaining on property without permission",
+                "classification_type": "misdemeanor",
+                "classification_level": "A",
+                "full_classification": "Class A Misdemeanor"
+            },
+            {
+                "ic_code": "35-43-1-5",
+                "title": "Tampering with Utilities",
+                "description": "Interfering with utilities or contaminating supplies",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            
+            # Fraud and Identity Crimes
+            {
+                "ic_code": "35-43-5-3",
+                "title": "Identity Deception or Fraud",
+                "description": "Using false identity or misrepresentations to defraud",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            {
+                "ic_code": "35-43-5-3.5",
+                "title": "Identity Deception",
+                "description": "Misrepresenting identity or using another's without consent",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            {
+                "ic_code": "35-43-5-2",
+                "title": "Forgery or Fraudulent Documents",
+                "description": "Falsifying or altering documents with intent to defraud",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            {
+                "ic_code": "35-43-5-12",
+                "title": "Check Deception",
+                "description": "Knowingly issuing check knowing it will not be honored",
+                "classification_type": "misdemeanor",
+                "classification_level": "A",
+                "full_classification": "Class A Misdemeanor"
+            },
+            {
+                "ic_code": "35-43-5-7.2",
+                "title": "Insurance Fraud",
+                "description": "Submitting false insurance claims or knowingly making false claims",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            {
+                "ic_code": "35-43-5-7.1",
+                "title": "Medicaid or Public Benefits Fraud",
+                "description": "Fraudulently obtaining public assistance",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            {
+                "ic_code": "35-45-15-5",
+                "title": "Money Laundering",
+                "description": "Concealing or transferring proceeds of illicit activity",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            
+            # Drug Offenses
+            {
+                "ic_code": "35-48-4-11",
+                "title": "Possession of Marijuana",
+                "description": "Knowingly possessing marijuana, hash oil, hashish, or salvia",
+                "classification_type": "misdemeanor",
+                "classification_level": "B",
+                "full_classification": "Class B Misdemeanor"
+            },
+            {
+                "ic_code": "35-48-4-6.1",
+                "title": "Possession of Methamphetamine",
+                "description": "Possessing methamphetamine without prescription",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            {
+                "ic_code": "35-48-4-8.1",
+                "title": "Possession of Paraphernalia",
+                "description": "Possessing instruments for drug use or concealment",
+                "classification_type": "misdemeanor",
+                "classification_level": "C",
+                "full_classification": "Class C Misdemeanor"
+            },
+            {
+                "ic_code": "35-48-4-10",
+                "title": "Dealing in Marijuana",
+                "description": "Knowingly manufacturing or delivering marijuana",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            {
+                "ic_code": "35-48-4-1.1",
+                "title": "Dealing in Methamphetamine",
+                "description": "Manufacturing or delivering methamphetamine",
+                "classification_type": "felony",
+                "classification_level": "5",
+                "full_classification": "Level 5 Felony"
+            },
+            {
+                "ic_code": "35-48-4-1",
+                "title": "Dealing in Cocaine or Narcotic Drug",
+                "description": "Manufacturing or delivering cocaine or narcotic drug",
+                "classification_type": "felony",
+                "classification_level": "5",
+                "full_classification": "Level 5 Felony"
+            },
+            {
+                "ic_code": "16-42-19-18",
+                "title": "Unlawful Possession of Syringe",
+                "description": "Possessing a syringe with intent to violate drug laws",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            
+            # Public Order and Safety
+            {
+                "ic_code": "35-45-1-3",
+                "title": "Disorderly Conduct",
+                "description": "Recklessly engaging in fighting, unreasonable noise, or disrupting lawful assembly",
+                "classification_type": "misdemeanor",
+                "classification_level": "B",
+                "full_classification": "Class B Misdemeanor"
+            },
+            {
+                "ic_code": "35-45-1-2",
+                "title": "Rioting",
+                "description": "Participating in violent disorder or riot with 5 or more persons",
+                "classification_type": "misdemeanor",
+                "classification_level": "A",
+                "full_classification": "Class A Misdemeanor"
+            },
+            {
+                "ic_code": "35-45-1-5",
+                "title": "Visiting or Maintaining a Common Nuisance",
+                "description": "Visiting or maintaining a place used for unlawful drug activity",
+                "classification_type": "varying",
+                "classification_level": "B-6",
+                "full_classification": "Class B Misdemeanor to Level 6 Felony"
+            },
+            {
+                "ic_code": "7.1-5-1-3",
+                "title": "Public Intoxication",
+                "description": "Being intoxicated in a public place endangering self/others or disturbing peace",
+                "classification_type": "misdemeanor",
+                "classification_level": "B",
+                "full_classification": "Class B Misdemeanor"
+            },
+            {
+                "ic_code": "35-45-4-1",
+                "title": "Public Indecency",
+                "description": "Engaging in sexual conduct in public place",
+                "classification_type": "misdemeanor",
+                "classification_level": "A",
+                "full_classification": "Class A Misdemeanor"
+            },
+            {
+                "ic_code": "35-42-2-2",
+                "title": "Criminal Recklessness",
+                "description": "Recklessly performing an act creating risk of injury to another",
+                "classification_type": "misdemeanor",
+                "classification_level": "B",
+                "full_classification": "Class B Misdemeanor"
+            },
+            
+            # Threats, Harassment, and Stalking
+            {
+                "ic_code": "35-45-2-1",
+                "title": "Intimidation or Threatening",
+                "description": "Communicating a threat to another with intent to intimidate",
+                "classification_type": "misdemeanor",
+                "classification_level": "A",
+                "full_classification": "Class A Misdemeanor"
+            },
+            {
+                "ic_code": "35-45-2-2",
+                "title": "Harassment",
+                "description": "Repeated unwanted contact with intent to harass, annoy, or alarm",
+                "classification_type": "misdemeanor",
+                "classification_level": "B",
+                "full_classification": "Class B Misdemeanor"
+            },
+            {
+                "ic_code": "35-45-10-5",
+                "title": "Stalking",
+                "description": "Repeated unwanted following or harassment causing fear",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            {
+                "ic_code": "35-46-1-15.1",
+                "title": "Invasion of Privacy",
+                "description": "Knowingly violating protective order or visitation order",
+                "classification_type": "misdemeanor",
+                "classification_level": "A",
+                "full_classification": "Class A Misdemeanor"
+            },
+            {
+                "ic_code": "34-26-5-3.5",
+                "title": "Violation of Protective Order",
+                "description": "Knowingly or intentionally violating protective order",
+                "classification_type": "misdemeanor",
+                "classification_level": "A",
+                "full_classification": "Class A Misdemeanor"
+            },
+            
+            # Law Enforcement and Legal System
+            {
+                "ic_code": "35-44.1-3-1",
+                "title": "Resisting Law Enforcement",
+                "description": "Resisting, obstructing, or interfering with law enforcement duties",
+                "classification_type": "misdemeanor",
+                "classification_level": "A",
+                "full_classification": "Class A Misdemeanor"
+            },
+            {
+                "ic_code": "35-44.1-3-4",
+                "title": "Escape",
+                "description": "Fleeing from lawful detention",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            {
+                "ic_code": "35-44.1-2-9",
+                "title": "Failure to Appear",
+                "description": "Knowingly failing to appear in court when required",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            {
+                "ic_code": "35-44.1-2-1",
+                "title": "Perjury or False Swearing",
+                "description": "Knowingly making a false statement under oath",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            {
+                "ic_code": "35-44.1-2-3",
+                "title": "False Informing or Reporting",
+                "description": "Knowingly giving false report to law enforcement",
+                "classification_type": "misdemeanor",
+                "classification_level": "B",
+                "full_classification": "Class B Misdemeanor"
+            },
+            {
+                "ic_code": "35-44.1-2-6",
+                "title": "Impersonation of Public Servant",
+                "description": "Falsely representing oneself as a public servant",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            {
+                "ic_code": "35-44.1-1-1",
+                "title": "Official Misconduct",
+                "description": "Public officer misuses authority or acts beyond powers",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            {
+                "ic_code": "35-44.1-1-2",
+                "title": "Bribery or Corruption",
+                "description": "Offering or accepting bribes",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            
+            # Firearms and Weapons
+            {
+                "ic_code": "35-47-4-5",
+                "title": "Possession of Firearm by Serious Violent Felon",
+                "description": "Possessing a firearm after serious violent felony conviction",
+                "classification_type": "felony",
+                "classification_level": "4",
+                "full_classification": "Level 4 Felony"
+            },
+            {
+                "ic_code": "35-47-4-6",
+                "title": "Unlawful Possession of Firearm by Domestic Battery Offender",
+                "description": "Person under domestic battery conviction possessing firearm",
+                "classification_type": "misdemeanor",
+                "classification_level": "A",
+                "full_classification": "Class A Misdemeanor"
+            },
+            {
+                "ic_code": "35-47-2-1",
+                "title": "Carrying Handgun Without License",
+                "description": "Carrying handgun without a valid license (where required)",
+                "classification_type": "misdemeanor",
+                "classification_level": "A",
+                "full_classification": "Class A Misdemeanor"
+            },
+            {
+                "ic_code": "35-47-4-3",
+                "title": "Pointing a Firearm",
+                "description": "Pointing a firearm at another person",
+                "classification_type": "misdemeanor",
+                "classification_level": "A",
+                "full_classification": "Class A Misdemeanor"
+            },
+            {
+                "ic_code": "35-47-2.5-16",
+                "title": "Criminal Transfer of Firearm",
+                "description": "Illegally transferring a firearm",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            
+            # Organized Crime and Conspiracy
+            {
+                "ic_code": "35-41-5-2",
+                "title": "Conspiracy to Commit Felony",
+                "description": "Agreement between two or more to commit a felony",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            {
+                "ic_code": "35-45-9-5",
+                "title": "Criminal Organization Recruitment",
+                "description": "Engaging in or recruiting for organized crime activity",
+                "classification_type": "felony",
+                "classification_level": "5",
+                "full_classification": "Level 5 Felony"
+            },
+            {
+                "ic_code": "35-45-9-3",
+                "title": "Criminal Organization Participation",
+                "description": "Engaging in or recruiting for organized crime activity",
+                "classification_type": "felony",
+                "classification_level": "5",
+                "full_classification": "Level 5 Felony"
+            },
+            {
+                "ic_code": "35-45-6-2",
+                "title": "Corrupt Business Influence",
+                "description": "Using business or influence to corrupt acts",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            
+            # Vulnerable Populations
+            {
+                "ic_code": "35-46-1-12",
+                "title": "Abuse or Neglect of Dependent",
+                "description": "Mistreating or exploiting vulnerable adults or dependents",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            {
+                "ic_code": "35-46-1-13",
+                "title": "Exploitation of Endangered Adult",
+                "description": "Mistreating or exploiting vulnerable adults or dependents",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            {
+                "ic_code": "35-46-1-4",
+                "title": "Neglect of a Dependent",
+                "description": "Placing a dependent in dangerous situation or depriving care",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            {
+                "ic_code": "35-46-3-11",
+                "title": "Animal Cruelty",
+                "description": "Cruel acts against animals",
+                "classification_type": "misdemeanor",
+                "classification_level": "A",
+                "full_classification": "Class A Misdemeanor"
+            },
+            
+            # Technology and Modern Crimes
+            {
+                "ic_code": "35-45-12-2",
+                "title": "Criminal Use of Code Grabbing Device",
+                "description": "Possession or use of devices that intercept signals unlawfully",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            {
+                "ic_code": "35-47.5-5-6",
+                "title": "Hoax Devices or Explosives",
+                "description": "Possession or use of fake bombs or explosives",
+                "classification_type": "felony",
+                "classification_level": "6",
+                "full_classification": "Level 6 Felony"
+            },
+            {
+                "ic_code": "35-47.5-5-8",
+                "title": "Terrorism or Explosive Offenses",
+                "description": "Using or threatening destructive devices",
+                "classification_type": "felony",
+                "classification_level": "1",
+                "full_classification": "Level 1 Felony"
+            },
+            {
+                "ic_code": "35-47.5-5-11",
+                "title": "Terrorism or Explosive Offenses",
+                "description": "Using or threatening destructive devices",
+                "classification_type": "felony",
+                "classification_level": "1",
+                "full_classification": "Level 1 Felony"
+            },
+            
+            # Traffic and Vehicle Offenses (Key ones from previous files)
+            {
+                "ic_code": "9-30-5-1",
+                "title": "Operating While Intoxicated (OWI)",
+                "description": "Operating a vehicle while intoxicated (.08-.15 BAC)",
+                "classification_type": "misdemeanor",
+                "classification_level": "C",
+                "full_classification": "Class C Misdemeanor"
+            },
+            {
+                "ic_code": "9-30-5-4",
+                "title": "OWI Causing Serious Injury",
+                "description": "Operating intoxicated causing serious bodily injury",
+                "classification_type": "felony",
+                "classification_level": "5",
+                "full_classification": "Level 5 Felony"
+            },
+            {
+                "ic_code": "9-30-5-5",
+                "title": "OWI Causing Death",
+                "description": "Operating intoxicated causing death",
+                "classification_type": "felony",
+                "classification_level": "4",
+                "full_classification": "Level 4 Felony"
+            },
+            {
+                "ic_code": "9-21-8-52",
+                "title": "Reckless Driving",
+                "description": "Driving with willful or wanton disregard for safety",
+                "classification_type": "misdemeanor",
+                "classification_level": "C",
+                "full_classification": "Class C Misdemeanor"
+            },
+            {
+                "ic_code": "9-24-19-2",
+                "title": "Driving While Suspended",
+                "description": "Operating a vehicle with suspended or revoked license",
+                "classification_type": "misdemeanor",
+                "classification_level": "A",
+                "full_classification": "Class A Misdemeanor"
+            },
             {
                 "ic_code": "9-21-5-2",
                 "title": "Speeding (Exceeding Posted Limit)",
@@ -78,142 +744,6 @@ async def startup_event():
                 "classification_type": "infraction",
                 "classification_level": "A",
                 "full_classification": "Class A Infraction"
-            },
-            {
-                "ic_code": "9-21-5-11",
-                "title": "Speeding in a Work Zone",
-                "description": "Speeding in a designated work zone where workers are present",
-                "classification_type": "infraction",
-                "classification_level": "A",
-                "full_classification": "Class A Infraction"
-            },
-            {
-                "ic_code": "9-30-5-1(a)",
-                "title": "Operating While Intoxicated (OWI) - BAC ≥ .08 < .15",
-                "description": "Operating a vehicle with blood alcohol content (BAC) of .08 or higher, but less than .15",
-                "classification_type": "misdemeanor",
-                "classification_level": "C",
-                "full_classification": "Class C Misdemeanor"
-            },
-            {
-                "ic_code": "9-30-5-1(b)",
-                "title": "Operating While Intoxicated (OWI) - BAC ≥ .15 or Aggravators",
-                "description": "Operating a vehicle with BAC of .15 or higher, or with aggravating circumstances",
-                "classification_type": "misdemeanor",
-                "classification_level": "A",
-                "full_classification": "Class A Misdemeanor"
-            },
-            {
-                "ic_code": "9-21-8-52",
-                "title": "Reckless Driving",
-                "description": "Driving in a manner that demonstrates disregard for safety of persons or property",
-                "classification_type": "misdemeanor",
-                "classification_level": "C",
-                "full_classification": "Class C Misdemeanor"
-            },
-            {
-                "ic_code": "9-21-8-55",
-                "title": "Aggressive Driving",
-                "description": "Driving in a manner that endangers or inconveniences other drivers",
-                "classification_type": "misdemeanor",
-                "classification_level": "A",
-                "full_classification": "Class A Misdemeanor"
-            },
-            {
-                "ic_code": "9-26-1-1.1",
-                "title": "Leaving Scene of Accident (No Injury)",
-                "description": "Leaving the scene of an accident without providing information when no injuries occurred",
-                "classification_type": "misdemeanor",
-                "classification_level": "B",
-                "full_classification": "Class B Misdemeanor"
-            },
-            {
-                "ic_code": "9-26-1-1.2",
-                "title": "Leaving Scene of Accident (Injury/Death)",
-                "description": "Leaving the scene of an accident without providing information when injuries or death occurred",
-                "classification_type": "felony",
-                "classification_level": "5",
-                "full_classification": "Level 5 Felony"
-            },
-            {
-                "ic_code": "9-24-19-2",
-                "title": "Driving While License Suspended",
-                "description": "Operating a vehicle while driver's license is suspended or revoked",
-                "classification_type": "misdemeanor",
-                "classification_level": "A",
-                "full_classification": "Class A Misdemeanor"
-            },
-            {
-                "ic_code": "9-24-1-1",
-                "title": "Driving Without a License",
-                "description": "Operating a vehicle without a valid driver's license",
-                "classification_type": "misdemeanor",
-                "classification_level": "C",
-                "full_classification": "Class C Misdemeanor"
-            },
-            {
-                "ic_code": "9-21-12-1",
-                "title": "Passing a Stopped School Bus",
-                "description": "Passing a stopped school bus that has its stop arm extended",
-                "classification_type": "misdemeanor",
-                "classification_level": "A",
-                "full_classification": "Class A Misdemeanor"
-            },
-            {
-                "ic_code": "9-21-8-29",
-                "title": "Failure to Yield Right-of-Way",
-                "description": "Failing to yield right-of-way to another vehicle or pedestrian",
-                "classification_type": "infraction",
-                "classification_level": "A",
-                "full_classification": "Class A Infraction"
-            },
-            {
-                "ic_code": "9-21-3-7",
-                "title": "Running a Red Light",
-                "description": "Driving through a red traffic light",
-                "classification_type": "infraction",
-                "classification_level": "A",
-                "full_classification": "Class A Infraction"
-            },
-            {
-                "ic_code": "9-21-8-32",
-                "title": "Failure to Stop at a Stop Sign",
-                "description": "Failing to stop at a stop sign before proceeding",
-                "classification_type": "infraction",
-                "classification_level": "A",
-                "full_classification": "Class A Infraction"
-            },
-            {
-                "ic_code": "9-21-8-24",
-                "title": "Improper Lane Change or Unsafe Movement",
-                "description": "Making an improper lane change or unsafe driving maneuver",
-                "classification_type": "infraction",
-                "classification_level": "B",
-                "full_classification": "Class B Infraction"
-            },
-            {
-                "ic_code": "9-21-8-25",
-                "title": "Failure to Signal Turn/Lane Change",
-                "description": "Failing to signal a turn or lane change when required",
-                "classification_type": "infraction",
-                "classification_level": "C",
-                "full_classification": "Class C Infraction"
-            },
-            {
-                "ic_code": "9-21-8-14",
-                "title": "Following Too Closely (Tailgating)",
-                "description": "Following another vehicle too closely for safe operation",
-                "classification_type": "infraction",
-                "classification_level": "C",
-                "full_classification": "Class C Infraction"
-            },
-            {
-                "ic_code": "9-21-8-6",
-                "title": "Improper Passing in No-Passing Zone",
-                "description": "Passing in a no-passing zone or improperly passing another vehicle",
-                "classification_type": "infraction",
-                "classification_level": "B",
-                "full_classification": "Class B Infraction"
             },
             {
                 "ic_code": "9-21-8-59",
@@ -224,248 +754,6 @@ async def startup_event():
                 "full_classification": "Class A Infraction"
             },
             {
-                "ic_code": "9-30-15-3",
-                "title": "Open Container in Motor Vehicle",
-                "description": "Having an open container of alcohol in a motor vehicle",
-                "classification_type": "infraction",
-                "classification_level": "C",
-                "full_classification": "Class C Infraction"
-            },
-            {
-                "ic_code": "9-30-5-1(c)",
-                "title": "OWI - Controlled Substances",
-                "description": "Operating a vehicle while under the influence of controlled substances",
-                "classification_type": "misdemeanor",
-                "classification_level": "C",
-                "full_classification": "Class C Misdemeanor"
-            },
-            {
-                "ic_code": "9-19-11-2",
-                "title": "Child Restraint Violations",
-                "description": "Failing to properly secure a child in appropriate child restraint device",
-                "classification_type": "infraction",
-                "classification_level": "D",
-                "full_classification": "Class D Infraction"
-            },
-            {
-                "ic_code": "9-19-10-2",
-                "title": "Seat Belt Violations",
-                "description": "Failing to wear a seat belt while operating or riding in motor vehicle",
-                "classification_type": "infraction",
-                "classification_level": "D",
-                "full_classification": "Class D Infraction"
-            },
-            {
-                "ic_code": "9-25-8-2",
-                "title": "Operating Uninsured Vehicle",
-                "description": "Operating a vehicle without required insurance coverage",
-                "classification_type": "infraction",
-                "classification_level": "A",
-                "full_classification": "Class A Infraction"
-            },
-            {
-                "ic_code": "9-18.1-2-10",
-                "title": "Expired Registration/Plates",
-                "description": "Operating a vehicle with expired registration or license plates",
-                "classification_type": "infraction",
-                "classification_level": "C",
-                "full_classification": "Class C Infraction"
-            },
-            {
-                "ic_code": "9-18.1-4-4",
-                "title": "Improper Display of Plate",
-                "description": "Improperly displaying license plates on a vehicle",
-                "classification_type": "infraction",
-                "classification_level": "C",
-                "full_classification": "Class C Infraction"
-            },
-            {
-                "ic_code": "9-19-6-4",
-                "title": "Equipment Violation (Lights, Brakes)",
-                "description": "Operating vehicle with faulty equipment such as malfunctioning lights or brakes",
-                "classification_type": "infraction",
-                "classification_level": "C",
-                "full_classification": "Class C Infraction"
-            },
-            {
-                "ic_code": "9-26-2-1",
-                "title": "Failure to Report Accident",
-                "description": "Failing to report a motor vehicle accident as required by law",
-                "classification_type": "misdemeanor",
-                "classification_level": "B",
-                "full_classification": "Class B Misdemeanor"
-            },
-            {
-                "ic_code": "9-21-8-38",
-                "title": "Wrong Way Driving",
-                "description": "Driving on a roadway in the wrong direction",
-                "classification_type": "infraction",
-                "classification_level": "A",
-                "full_classification": "Class A Infraction"
-            },
-            {
-                "ic_code": "9-21-8-1",
-                "title": "Failure to Obey Officer Directing Traffic",
-                "description": "Failing to obey police officer's instructions while directing traffic",
-                "classification_type": "misdemeanor",
-                "classification_level": "C",
-                "full_classification": "Class C Misdemeanor"
-            },
-            {
-                "ic_code": "35-44.1-3-1",
-                "title": "Fleeing or Resisting Law Enforcement in Vehicle",
-                "description": "Attempting to elude law enforcement while operating a vehicle",
-                "classification_type": "felony",
-                "classification_level": "6",
-                "full_classification": "Level 6 Felony"
-            },
-            {
-                "ic_code": "9-21-8-22",
-                "title": "Illegal U-Turn",
-                "description": "Making an illegal U-turn at intersection or prohibited area",
-                "classification_type": "infraction",
-                "classification_level": "C",
-                "full_classification": "Class C Infraction"
-            },
-            {
-                "ic_code": "9-21-8-35",
-                "title": "Failure to Yield to Emergency Vehicles",
-                "description": "Failing to yield right-of-way to emergency vehicles with lights and siren",
-                "classification_type": "infraction",
-                "classification_level": "A",
-                "full_classification": "Class A Infraction"
-            },
-            {
-                "ic_code": "9-21-7-1",
-                "title": "Obstructed View (Overloaded Vehicle)",
-                "description": "Operating an overloaded vehicle that obstructs driver's view",
-                "classification_type": "infraction",
-                "classification_level": "C",
-                "full_classification": "Class C Infraction"
-            },
-            {
-                "ic_code": "9-20-4-1",
-                "title": "Oversize/Overweight Vehicle Violation",
-                "description": "Operating oversized or overweight vehicle without necessary permits",
-                "classification_type": "civil_penalty",
-                "classification_level": "N/A",
-                "full_classification": "Civil Penalty"
-            },
-            {
-                "ic_code": "9-21-8-31",
-                "title": "Ignoring Temporary Traffic Control Devices",
-                "description": "Ignoring temporary traffic control devices such as cones or detour signs",
-                "classification_type": "infraction",
-                "classification_level": "B",
-                "full_classification": "Class B Infraction"
-            },
-            {
-                "ic_code": "9-18.1-12-2",
-                "title": "False/Fraudulent Registration",
-                "description": "Registering a vehicle using false or fraudulent information",
-                "classification_type": "felony",
-                "classification_level": "6",
-                "full_classification": "Level 6 Felony"
-            },
-            {
-                "ic_code": "9-24-6-1",
-                "title": "CDL Violation (No Proper Class/Endorsement)",
-                "description": "Operating commercial motor vehicle without proper class of license or endorsements",
-                "classification_type": "misdemeanor",
-                "classification_level": "C",
-                "full_classification": "Class C Misdemeanor"
-            },
-            {
-                "ic_code": "9-25-8-3",
-                "title": "Failure to Present Insurance to Officer",
-                "description": "Failing to provide proof of insurance to law enforcement officer upon request",
-                "classification_type": "infraction",
-                "classification_level": "C",
-                "full_classification": "Class C Infraction"
-            },
-            {
-                "ic_code": "9-19-6-18",
-                "title": "Headlight/Taillight Violations",
-                "description": "Operating a vehicle with malfunctioning headlights or taillights",
-                "classification_type": "infraction",
-                "classification_level": "C",
-                "full_classification": "Class C Infraction"
-            },
-            {
-                "ic_code": "9-18.1-4-11",
-                "title": "Driving with Suspended Plates",
-                "description": "Operating a vehicle with suspended license plates",
-                "classification_type": "infraction",
-                "classification_level": "B",
-                "full_classification": "Class B Infraction"
-            },
-            {
-                "ic_code": "9-25-8-4",
-                "title": "Uninsured Vehicle in an Accident",
-                "description": "Being involved in an accident while operating an uninsured vehicle",
-                "classification_type": "infraction",
-                "classification_level": "A",
-                "full_classification": "Class A Infraction"
-            },
-            {
-                "ic_code": "9-19-14-5",
-                "title": "Illegal Lights (Red/Blue on Non-Emergency)",
-                "description": "Using red or blue lights on a non-emergency vehicle",
-                "classification_type": "infraction",
-                "classification_level": "B",
-                "full_classification": "Class B Infraction"
-            },
-            {
-                "ic_code": "9-21-8-39",
-                "title": "Railroad Crossing Violation",
-                "description": "Failing to obey the rules at a railroad crossing",
-                "classification_type": "infraction",
-                "classification_level": "A",
-                "full_classification": "Class A Infraction"
-            },
-            {
-                "ic_code": "9-21-16-2",
-                "title": "Illegal Parking in Handicap/Fire Lane",
-                "description": "Parking illegally in handicap parking space or fire lane",
-                "classification_type": "infraction",
-                "classification_level": "C",
-                "full_classification": "Class C Infraction"
-            },
-            {
-                "ic_code": "9-21-6-1",
-                "title": "Street Racing or Speed Contest",
-                "description": "Engaging in street racing or speed contests on public roadways",
-                "classification_type": "misdemeanor",
-                "classification_level": "B",
-                "full_classification": "Class B Misdemeanor"
-            },
-            {
-                "ic_code": "9-21-8-45",
-                "title": "Unsecured Load or Debris on Roadway",
-                "description": "Transporting unsecured loads or allowing debris on roadway",
-                "classification_type": "infraction",
-                "classification_level": "C",
-                "full_classification": "Class C Infraction"
-            },
-            {
-                "ic_code": "9-18.1-10-15",
-                "title": "Improper Use of Dealer Plates",
-                "description": "Improperly using dealer license plates on unauthorized vehicles",
-                "classification_type": "misdemeanor",
-                "classification_level": "B",
-                "full_classification": "Class B Misdemeanor"
-            },
-            
-            # Previous codes from images (keeping key ones to avoid duplication)
-            {
-                "ic_code": "9-21-5-51",
-                "title": "Failure to Dim Headlights",
-                "description": "Failure to dim headlights when approaching other vehicles",
-                "classification_type": "infraction",
-                "classification_level": "C",
-                "full_classification": "Class C Infraction"
-            },
-            {
                 "ic_code": "9-19-6-6",
                 "title": "Brake Lights Required",
                 "description": "Brake lights required on motor vehicles for safe operation",
@@ -474,86 +762,20 @@ async def startup_event():
                 "full_classification": "Class C Infraction"
             },
             {
-                "ic_code": "9-21-7-2",
-                "title": "Failure to Use Headlights When Required",
-                "description": "Failure to use headlights when required by law or conditions",
-                "classification_type": "infraction",
-                "classification_level": "C",
-                "full_classification": "Class C Infraction"
-            },
-            {
-                "ic_code": "9-19-6-3",
-                "title": "No or Improper Headlights",
-                "description": "No or improper headlights on motor vehicle",
-                "classification_type": "infraction",
-                "classification_level": "C",
-                "full_classification": "Class C Infraction"
-            },
-            {
-                "ic_code": "14-16-1-20",
-                "title": "Operation of ATV on Roadway",
-                "description": "Operation of ATV on roadway where prohibited",
-                "classification_type": "infraction",
-                "classification_level": "C",
-                "full_classification": "Class C Infraction"
-            },
-            {
-                "ic_code": "14-16-1-21(a)",
-                "title": "ATV Light Violation",
-                "description": "ATV headlight and taillight violation (must have lights between sunset and sunrise)",
-                "classification_type": "infraction",
-                "classification_level": "C",
-                "full_classification": "Class C Infraction"
-            },
-            {
-                "ic_code": "35-45-3-2",
-                "title": "Littering",
-                "description": "Littering on public or private property",
-                "classification_type": "infraction",
-                "classification_level": "C",
-                "full_classification": "Class C Infraction"
-            },
-            
-            # Criminal Offenses from PDF
-            {
-                "ic_code": "35-42-2-1",
-                "title": "Battery",
-                "description": "Battery offense against another person",
-                "classification_type": "misdemeanor",
-                "classification_level": "B",
-                "full_classification": "Class B Misdemeanor"
-            },
-            {
-                "ic_code": "35-43-5-4",
-                "title": "Fraud",
-                "description": "Fraud criminal offense involving deception for financial gain",
-                "classification_type": "varying",
-                "classification_level": "A-5",
-                "full_classification": "Class A Misdemeanor to Level 5 Felony"
-            },
-            {
-                "ic_code": "35-44.1-4-10",
-                "title": "Drone Obstruction of Emergency Personnel",
-                "description": "Using drone to obstruct or interfere with law enforcement, firefighters, or emergency personnel",
+                "ic_code": "9-21-12-1",
+                "title": "Passing a Stopped School Bus",
+                "description": "Passing a stopped school bus that has its stop arm extended",
                 "classification_type": "misdemeanor",
                 "classification_level": "A",
                 "full_classification": "Class A Misdemeanor"
             },
             {
-                "ic_code": "35-43-4-2.1",
-                "title": "Organized Theft",
-                "description": "Organized theft criminal offense involving retail theft schemes",
-                "classification_type": "felony",
-                "classification_level": "6",
-                "full_classification": "Level 6 Felony"
-            },
-            {
-                "ic_code": "35-45-4-8",
-                "title": "Distribution of Intimate Image",
-                "description": "Distribution of intimate image without consent",
-                "classification_type": "felony",
-                "classification_level": "6",
-                "full_classification": "Level 6 Felony"
+                "ic_code": "9-21-8-32",
+                "title": "Failure to Stop at a Stop Sign",
+                "description": "Failing to stop at a stop sign before proceeding",
+                "classification_type": "infraction",
+                "classification_level": "A",
+                "full_classification": "Class A Infraction"
             }
         ]
         
