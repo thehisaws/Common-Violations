@@ -68,7 +68,7 @@ async def startup_event():
     existing_count = 0
     if existing_count == 0:
         # Insert sample IC codes
-        # Complete IC Codes database from all uploaded sources (PDF, images, and 3 Excel files)
+        # Complete IC Codes database from all uploaded sources (PDF, images, and 4 data files including 150+ traffic violations)
         sample_codes = [
             # Major Criminal Offenses from New Excel Files
             {
